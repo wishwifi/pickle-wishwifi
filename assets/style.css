@@ -69,6 +69,19 @@ button{font-family:inherit}
 .btn:hover{text-decoration:none;transform:translateY(-1px)}
 .btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 22px -14px rgba(12,122,63,.9)}
 .btn-primary:hover{background:var(--brand-dark);color:#fff}
+/* 초대 링크 CTA — 선명한 초록 버튼 */
+.btn-green{background:#16a34a;border-color:#16a34a;color:#fff;font-weight:800;box-shadow:0 14px 30px -16px rgba(22,163,74,1),inset 0 -2px 0 rgba(0,0,0,.10)}
+.btn-green:hover{background:#15803d;border-color:#15803d;color:#fff}
+.btn-green:focus-visible{outline:3px solid rgba(22,163,74,.4);outline-offset:2px}
+.btn-green .btn-note{font-weight:700;font-size:.82em;color:#fff;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.btn-lg{padding:14px 22px;font-size:1rem;border-radius:14px}
+.site-nav a.cta-green{background:#16a34a;color:#fff}
+.site-nav a.cta-green:hover{background:#15803d;color:#fff}
+.invite-cta{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:18px;padding:22px 24px;border-radius:var(--radius);background:linear-gradient(135deg,#effcf2,#dcf7e2);border:1px solid #b7e6c3;box-shadow:var(--shadow)}
+.invite-cta h3{font-size:1.06rem;margin-bottom:6px}
+.invite-cta p{font-size:.88rem;color:#245032;max-width:560px}
+.invite-cta .note{font-size:.76rem;color:var(--muted);margin-top:8px}
+.invite-cta .btn{flex:0 0 auto}
 .btn-ghost{background:#fff;border-color:var(--line);color:var(--ink)}
 .btn-ghost:hover{background:var(--bg-soft);color:var(--ink)}
 .btn-sm{padding:8px 12px;font-size:.85rem;border-radius:10px}
@@ -166,6 +179,8 @@ button{font-family:inherit}
 .warn{background:var(--amber-soft);border-left:4px solid #e2a53a;border-radius:0 10px 10px 0;padding:12px 14px;font-size:.88rem;color:#6b4700;margin:12px 0}
 .invite-box{margin-top:14px;padding:18px;border-radius:14px;background:linear-gradient(135deg,#f4ffe3,#e4f8d6);border:1px solid #cfeab4;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .invite-box p{font-size:.88rem;color:#2a4a2f;max-width:520px}
+.invite-box .btn{flex:0 0 auto}
+.invite-box .small{margin-top:6px;display:block}
 .invite-box code{font-family:var(--mono);font-size:.8rem;background:#fff;padding:3px 7px;border-radius:6px;border:1px solid #d6e9c2}
 
 /* faq */
@@ -208,5 +223,8 @@ button{font-family:inherit}
   .kv{grid-template-columns:96px 1fr}
   .hero-stats{gap:18px}
   .ad-slot{margin:16px 0 4px}
+  .btn-lg{padding:13px 18px;font-size:.95rem;width:100%;justify-content:center}
+  .invite-cta{padding:18px}
+  .invite-cta .btn{width:100%}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

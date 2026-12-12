@@ -238,12 +238,22 @@
   }
 
   /* ---------- invite link ---------- */
+  // 페이지에 박아 둔 초대 버튼은 config.js 값으로 맞춘다(설정 한 곳만 고치면 되도록).
+  Array.prototype.forEach.call(document.querySelectorAll("[data-invite]"), function (a) {
+    if (cfg.inviteUrl) {
+      a.href = cfg.inviteUrl;
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+    }
+  });
+
   var inviteWrap = document.getElementById("invite-slot");
   if (inviteWrap) {
     if (cfg.inviteUrl) {
       inviteWrap.innerHTML =
-        '<div class="invite-box"><p>친구가 내 초대 링크로 <b>신규 가입을 마치면</b> 양쪽 모두 전체 초기화 티켓을 받아요. 아래 버튼으로 링크를 복사해 공유해 보세요.</p>' +
-        '<a class="btn btn-primary" href="' + esc(cfg.inviteUrl) + '" target="_blank" rel="noopener">내 초대 링크 열기</a></div>';
+        '<div class="invite-box"><div><p>아래 버튼은 이 사이트 운영자의 초대 링크입니다. 이 링크로 친구가 <b>신규 가입을 마치면</b> 양쪽 모두 전체 초기화 티켓을 받아요.</p>' +
+        '<span class="small">가입 화면에서 초대 코드가 자동으로 채워집니다.</span></div>' +
+        '<a class="btn btn-green btn-lg" href="' + esc(cfg.inviteUrl) + '" target="_blank" rel="noopener">🥒 피클 초대 링크로 시작하기 <span class="btn-note">초기화 티켓 받기</span></a></div>';
     } else {
       inviteWrap.innerHTML =
         '<div class="invite-box"><p>초대 링크는 피클 앱에서 바로 확인할 수 있어요. <b>마이 피클 → 일일 사용량 한도 → 한도 초기화 티켓 → 초기화 티켓 획득하기 → 친구 초대</b> 순서로 들어가면 내 링크가 나옵니다.</p>' +

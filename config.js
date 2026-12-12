@@ -6,7 +6,7 @@ window.PICKLE_CONFIG = {
   repo: "wishwifi/pickle-wishwifi",
   // 내 피클 초대 링크. 앱: 마이 피클 → 일일 사용량 한도 → 한도 초기화 티켓 → 초기화 티켓 획득하기 → 친구 초대
   // 비워 두면 사이트는 "초대 링크 준비 중"으로 안내하고 앱 경로만 보여 줍니다.
-  inviteUrl: "",
+  inviteUrl: "https://pickle.com/i/CFFYHVH4FHM8",
   // 초대 한 번에 받는 티켓 수를 알고 있으면 숫자로, 모르면 null
   inviteTicketCount: null
 };
