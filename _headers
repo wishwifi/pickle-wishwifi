@@ -5,7 +5,7 @@
   Permissions-Policy: geolocation=(), microphone=(), camera=()
 
 /assets/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: public, max-age=600
 
 /config.js
   Cache-Control: public, max-age=300
