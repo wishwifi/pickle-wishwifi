@@ -1,0 +1,56 @@
+name: 피클 아이디어 올리기
+description: 피클에게 시켜 본 일, 시켜 보고 싶은 일을 프롬프트와 함께 남겨 주세요.
+title: "[아이디어] "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        남겨 주신 내용은 **인터넷에 공개**되고 사이트의 커뮤니티 아이디어에 표시됩니다.
+        실명·전화번호·주소·계정 아이디 같은 개인정보는 쓰지 마세요.
+  - type: dropdown
+    id: category
+    attributes:
+      label: 분야
+      description: 가장 가까운 분야를 골라 주세요.
+      options:
+        - 블로그·콘텐츠
+        - 생활·행정
+        - 쇼핑·재테크
+        - 자동화·루틴
+        - 기타
+    validations:
+      required: true
+  - type: input
+    id: one-line
+    attributes:
+      label: 한 줄 요약
+      description: 어떤 일을 피클에게 맡기고 싶은지 한 문장으로 적어 주세요.
+      placeholder: "예: 매주 월요일 아침에 지난주 지출을 표로 정리해 줘"
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: 프롬프트 (복사해서 바로 쓸 수 있게)
+      description: 실제로 입력할 문장을 적어 주세요. 시간·대상·형식을 넣으면 그대로 쓸 수 있습니다.
+      placeholder: |
+        매주 월요일 오전 9시에 지난주 카드 결제 내역을 정리해서
+        항목 / 금액 / 늘어난 항목 표시로 보내 줘.
+        지난주보다 20% 이상 늘어난 항목은 따로 알려 줘.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 써 보고 어땠나요 (선택)
+      description: 실제로 써 봤다면 걸린 시간, 아쉬웠던 점, 팁을 적어 주세요.
+    validations:
+      required: false
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: 확인
+      options:
+        - label: 위 내용이 공개된다는 점을 확인했고, 개인정보를 넣지 않았습니다.
+          required: true

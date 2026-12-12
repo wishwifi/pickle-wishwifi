@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 사이트 오류·수정 요청
+    url: https://github.com/wishwifi/pickle-wishwifi/issues/new?labels=bug
+    about: 레시피 오타, 링크 오류, 화면이 깨지는 곳을 알려 주세요.
+  - name: 피클 아이디어 허브
+    url: https://pickle.wishwifi.com
+    about: 레시피와 초기화 티켓 가이드 보러 가기
