@@ -88,9 +88,24 @@
       chips.appendChild(b);
     });
 
+    // 카드에 펼치기 동작을 붙인다. 정적 HTML(index.html에 미리 렌더된 카드)과
+    // JS로 새로 만든 카드가 같은 함수를 쓴다.
+    function wire(el) {
+      var expand = el.querySelector(".expand-btn");
+      if (expand) {
+        expand.addEventListener("click", function () {
+          var open = el.classList.toggle("open");
+          this.setAttribute("aria-expanded", open ? "true" : "false");
+          this.textContent = open ? "접기" : "프롬프트 전체 보기";
+        });
+      }
+      return el;
+    }
+
     function card(r) {
       var el = document.createElement("article");
       el.className = "card";
+      el.id = "recipe-" + r.id;
       el.innerHTML =
         '<div class="card-top">' +
           '<span class="tag cat-' + esc(r.cat) + '">' + esc(CAT_LABEL[r.cat] || "레시피") + "</span>" +
@@ -106,12 +121,7 @@
           '<button type="button" class="btn btn-primary btn-sm copy-btn" data-copy="' + esc(r.prompt) + '">프롬프트 복사</button>' +
         "</div>";
 
-      el.querySelector(".expand-btn").addEventListener("click", function () {
-        var open = el.classList.toggle("open");
-        this.setAttribute("aria-expanded", open ? "true" : "false");
-        this.textContent = open ? "접기" : "프롬프트 전체 보기";
-      });
-      return el;
+      return wire(el);
     }
 
     function render() {
@@ -134,7 +144,16 @@
         render();
       });
     }
-    render();
+
+    // index.html에 미리 렌더된 카드가 있으면 다시 그리지 않고 이벤트만 붙인다
+    // (크롤러가 읽는 정적 HTML을 그대로 두고, 화면 깜빡임도 없앤다).
+    if (grid.getAttribute("data-prerendered") === "true" && grid.querySelector(".card")) {
+      Array.prototype.forEach.call(grid.querySelectorAll(".card"), wire);
+      if (countEl) countEl.textContent = window.PICKLE_RECIPES.length + "개 레시피";
+      if (emptyEl) emptyEl.hidden = true;
+    } else {
+      render();
+    }
   }
 
   /* ---------- community (GitHub Issues) ---------- */
